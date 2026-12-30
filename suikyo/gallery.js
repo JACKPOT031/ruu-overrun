@@ -25,7 +25,7 @@ mask.onload=()=>{
  for(let j=0;j<pixels.length;j++)pixels[j]=rgba[4*j];
  makeGlow(active);draw()
 };
-const maskSrc='silhouettes.png';
+const maskSrc='silhouettes.png?v=2';
 function setLabels(on){
  labels=on;frame.classList.toggle('annotated',on)
  $('intro').textContent=on?'番号から選ぶ':'気になる一丁を探す'
@@ -286,7 +286,7 @@ $('view').onclick=()=>pure(true);$('exit').onclick=()=>pure(false)
 document.addEventListener('pointermove',wake)
 document.addEventListener('keydown',e=>{
  if(reading){if(e.key==='Escape')pure(false);return}
- if($('sheet').open||e.target===num||e.target===search||e.ctrlKey||e.metaKey||e.altKey)return
+ if($('sheet').open||e.target?.closest?.('#credits')||e.target===num||e.target===search||e.ctrlKey||e.metaKey||e.altKey)return
  if(e.key==='Escape')clearAll()
  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}
  if(e.key==='+'||e.key==='=')zoomBy(1.5)
@@ -310,7 +310,7 @@ function loadDetail(){
   draw()
  }
  img.onerror=()=>{detailImage=null}
- img.src='suikyo-1680.webp'
+ img.src='suikyo-3200.webp'
 }
 function hoverHint(e){
  const h=$('hint')

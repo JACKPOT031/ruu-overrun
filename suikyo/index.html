@@ -14,19 +14,19 @@
 <meta property="og:title" content="水鏡 ― 百三十の銃｜るーちゃんが撃ってみた">
 <meta property="og:description" content="金屏風と水面に浮かぶ、130種の銃。気になる一丁をタップして、名前と番号を探してみてください。JACKPOTØ31 大晦日特別展。">
 <meta property="og:url" content="https://jackpot031.github.io/ruu-overrun/suikyo/">
-<meta property="og:image" content="https://jackpot031.github.io/ruu-overrun/suikyo/suikyo.jpg">
+<meta property="og:image" content="https://jackpot031.github.io/ruu-overrun/suikyo/suikyo.jpg?v=2">
 <meta property="og:image:width" content="1440">
 <meta property="og:image:height" content="810">
 <meta property="og:image:alt" content="白組のルーを囲む金屏風と漆の波、宙に浮かぶ百三十の銃">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="水鏡 ― 百三十の銃｜るーちゃんが撃ってみた">
-<meta name="twitter:image" content="https://jackpot031.github.io/ruu-overrun/suikyo/suikyo.jpg">
+<meta name="twitter:image" content="https://jackpot031.github.io/ruu-overrun/suikyo/suikyo.jpg?v=2">
 <meta name="twitter:description" content="金屏風と水面に浮かぶ、130種の銃。気になる一丁をタップして、名前と番号を探してみてください。JACKPOTØ31 大晦日特別展。">
 <link rel="canonical" href="https://jackpot031.github.io/ruu-overrun/suikyo/">
 <link rel="icon" href="suikyo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="gallery.css">
-<script src="catalog.js" defer></script>
-<script src="gallery.js" defer></script>
+<link rel="stylesheet" href="gallery.css?v=2">
+<script src="catalog.js?v=2" defer></script>
+<script src="gallery.js?v=2" defer></script>
 </head>
 <body>
 <svg id="waves" viewBox="0 0 1440 152" preserveAspectRatio="none" aria-hidden="true"><g stroke-width=".75"><path d="M-60 100 Q125 -84 325 23 T 674 -54 T 1090 11 T 1540 -58"/><path d="M-60 105 Q125 -80 325 27 T 674 -50 T 1090 16 T 1540 -54"/><path d="M-60 110 Q125 -76 325 31 T 674 -46 T 1090 21 T 1540 -50"/><path d="M-60 115 Q125 -72 325 35 T 674 -42 T 1090 26 T 1540 -46"/><path d="M-60 120 Q125 -68 325 39 T 674 -38 T 1090 31 T 1540 -42"/><path d="M-60 125 Q125 -64 325 43 T 674 -34 T 1090 36 T 1540 -38"/><path d="M-60 130 Q125 -60 325 47 T 674 -30 T 1090 41 T 1540 -34"/><path d="M-60 135 Q125 -56 325 51 T 674 -26 T 1090 46 T 1540 -30"/><path d="M-60 140 Q125 -52 325 55 T 674 -22 T 1090 51 T 1540 -26"/><path d="M-60 145 Q125 -48 325 59 T 674 -18 T 1090 56 T 1540 -22"/><path d="M-60 150 Q125 -44 325 63 T 674 -14 T 1090 61 T 1540 -18"/></g></svg>
@@ -58,7 +58,7 @@
 </div>
 <figure id="scene">
 <div id="frame" aria-label="水鏡の絵。銃を選択して拡大。銃名一覧からも選択できます。" tabindex="0">
-<img id="art" width="3840" height="2160" alt="金屏風と黒漆の波を背に、水面に足を下ろす白組衣装のルー。波や屏風には大小130種の銃が浮かぶ。" draggable="false" fetchpriority="high" srcset="suikyo-960.webp 960w, suikyo-1680.webp 1680w" sizes="(max-width: 650px) 96vw, (max-width: 970px) 85vw, 74vw" src="suikyo.jpg">
+<img id="art" width="3840" height="2160" alt="金屏風と黒漆の波を背に、水面に足を下ろす白組衣装のルー。波や屏風には大小130種の銃が浮かぶ。" draggable="false" fetchpriority="high" srcset="suikyo-960.webp?v=2 960w, suikyo-1680.webp?v=2 1680w" sizes="(max-width: 650px) 96vw, (max-width: 970px) 85vw, 74vw" src="suikyo.jpg?v=2">
 <canvas id="ink" aria-hidden="true"></canvas><span id="hint" hidden></span>
 <button id="locate" title="全体で位置を確認" aria-label="全体で位置を確認" hidden><canvas width="480" height="270" id="tiny" aria-hidden="true"></canvas></button>
 </div>
@@ -89,7 +89,16 @@
 </div>
 </aside>
 </section>
-<footer><span><i>るーちゃんが撃ってみた　／　大晦日特別展</i>記念イラストのNo.100を除く全130種。蒔絵の銃は形を一部簡略化しています。</span><b>JACKPOTØ31</b></footer>
+<footer>
+<div class="byline"><span>全130種。No.100は記念作品のため除いています。</span><span>イラストと銃の図案に生成AIを使用。</span></div>
+<details id="credits"><summary>作品とクレジット</summary>
+<section class="colophon" aria-label="制作情報">
+<h2>水鏡 <small>― 百三十の銃</small></h2>
+<p>白組のルーを囲む一丁一丁は、「るーちゃんが撃ってみた」に登場した銃です。金箔の屏風と波間をたどって、お気に入りを見つけたら、<strong>「リンクをコピー」</strong>で教えてください。</p>
+<dl><dt>企画・制作</dt><dd>JACKPOTØ31</dd><dt>絵と図案</dt><dd>ルーと背景には生成AIを使用しました。銃は130種それぞれの外観をもとに、生成AIを活用して線と図形で描き起こした装飾図です。細部や縮尺には演出上の違いがあります。</dd><dt>名称と商標</dt><dd>製品名・商標は各権利者に帰属します。名称は展示作品の識別に使用しています。各メーカーや所蔵館との提携・公認を示すものではありません。</dd><dt>作品の共有</dt><dd>この展示へのリンクはご自由にシェアしてください。画像や動画の転載・再配布は事前にご相談ください。</dd></dl>
+</section></details>
+<b>JACKPOTØ31</b>
+</footer>
 </main>
 <button id="exit" hidden>閉じる　×</button>
 <div id="toast" role="status" hidden></div><dialog id="sheet"><h2>リンクを共有</h2><p>下のURLを選んでコピーしてください。</p><input type="text" readonly aria-label="共有用URL" id="address"><button id="closeSheet">閉じる</button></dialog>

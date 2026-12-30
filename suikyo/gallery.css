@@ -153,7 +153,7 @@ h1{color:#fff0ce}h1 small{color:#e9c487}
 #list button{gap:8px;padding:11px 4px 11px 7px;grid-template-columns:31px minmax(0,1fr) 62px}
 #list button[aria-pressed=true]{background:linear-gradient(90deg,#9c6b3657,#d2bf8812);box-shadow:inset 3px 0 #da5735}
 #list button[aria-pressed=true] b{color:#ffdc9f}
-.relic{display:block;background-image:url('catalog.webp');background-repeat:no-repeat;background-size:1000% 1300%;aspect-ratio:160/72;clip-path:inset(.45px)}
+.relic{display:block;background-image:url('catalog.webp?v=2');background-repeat:no-repeat;background-size:1000% 1300%;aspect-ratio:160/72;clip-path:inset(.45px)}
 #list .relic{width:62px;height:auto;filter:drop-shadow(0 0 .7px #ffe1a477)}
 #sample{height:auto;width:clamp(83px,9vw,154px)}
 #hint{position:absolute;pointer-events:none;padding:6px 12px;line-height:1.55;border:1px solid #cba974b0;box-shadow:0 3px 15px #0006;background:#100f0ef5;color:#ffebbf;font-size:14px;max-width:min(350px,90%);border-radius:3px;overflow-wrap:anywhere}
@@ -234,3 +234,21 @@ footer i{display:none;color:#f1d59e;font-style:normal}
 @media(prefers-reduced-motion:no-preference){
  .actions button,.dice,.square,.zoom button,#list button{transition:color .16s,background-color .16s}
 }
+
+footer{align-items:baseline;justify-content:flex-start;flex-wrap:wrap;gap:6px 24px}
+footer .byline span{display:inline-block}
+footer b{margin-left:auto}
+#credits{color:var(--ink);font-weight:400}
+#credits[open]{order:3;flex:1 0 100%;margin-top:6px}
+#credits summary{cursor:pointer;color:#e8c888;list-style:none;text-decoration:underline;text-decoration-color:#d5b79080;text-underline-offset:5px;padding:6px 1px}
+#credits summary::-webkit-details-marker{display:none}
+#credits summary::before{content:'＋ ';font-size:13px;color:#c8974e}
+#credits[open] summary::before{content:'－ '}
+#credits summary:focus-visible{outline:2px solid #ffeab3;outline-offset:3px}
+.colophon{max-width:56rem;padding:16px 0 6px;font-size:14px;line-height:1.95;color:#dbd2c0}
+.colophon h2{font:500 26px/1.4 var(--serif);letter-spacing:.12em;color:#f7d796;margin:0 0 10px}
+.colophon h2 small{font-size:16px}
+.colophon dl{display:grid;grid-template-columns:max-content 1fr;gap:.6em 1.6em}
+.colophon dt{color:#e8c888}.colophon dd{margin:0;max-width:48em}
+@media(max-width:650px){#credits summary{padding:9px 0 6px}.colophon dl{display:block}.colophon dt{margin-top:12px}}
+.pure #credits{visibility:hidden}
