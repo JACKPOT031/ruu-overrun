@@ -252,3 +252,45 @@ footer b{margin-left:auto}
 .colophon dt{color:#e8c888}.colophon dd{margin:0;max-width:48em}
 @media(max-width:650px){#credits summary{padding:9px 0 6px}.colophon dl{display:block}.colophon dt{margin-top:12px}}
 .pure #credits{visibility:hidden}
+
+/* 選んだ一丁のシェア */
+.selected>div[aria-live]{min-width:0;flex:1}
+#shareX,#intent{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 15px;border-radius:5px;font-size:14px;font-weight:700;color:#201608;border:1px solid #f0cd90;background:linear-gradient(118deg,#ffebbb,#e1b676);text-decoration:none}
+#shareX{flex:none;white-space:nowrap;margin-left:auto}
+#shareX:hover,#intent:hover{background:#ffebc0;color:#321304}
+#postDialog{width:min(94vw,650px);max-width:94vw;max-height:92vh;max-height:92dvh;overflow:auto;overscroll-behavior:contain;padding:0;background:linear-gradient(150deg,#221c15,#111515 68%);color:var(--ink);border:1px solid #c7a66c;border-radius:8px;box-shadow:0 16px 85px #000a}
+#postDialog::backdrop{background:#080807cf;backdrop-filter:blur(4px)}
+.postHead{display:flex;align-items:center;justify-content:space-between;padding:5px 9px 5px 20px}
+#postHeading{font:600 19px/1.45 var(--serif);color:#f4d69f;letter-spacing:.07em}
+#closePost{width:42px;height:42px;border-radius:50%}
+#cardPreview{display:block;width:100%;height:auto;aspect-ratio:2/1;background:#110e0a;object-fit:contain}
+.postBody{padding:14px 20px 18px}
+#postText{white-space:pre-line;overflow-wrap:anywhere;line-height:1.6;font-size:15px}
+#copyPost{max-width:100%;gap:9px;margin:1px 0 10px;padding:7px 0;color:#e9c98f;font-size:13px;line-height:1.45;text-align:left}
+#postUrl{overflow-wrap:anywhere}
+#copyPost svg{width:16px;height:16px}
+#intent{width:100%;min-height:46px;font-size:16px}
+.postNote,#postStatus{font-size:13px;line-height:1.65;color:#ccc6ba;margin:12px 0 0}
+.postTools{display:flex;gap:10px;margin-top:10px}
+#postDialog a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.postTools>*{display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid #e3c88e58;border-radius:5px;flex:1;color:var(--ink);text-decoration:none;min-height:42px;font-size:14px}
+.postTools>*:hover{background:#fbda9b14}
+#postStatus{color:#f7d596}#postStatus:empty{display:none}
+@media(min-width:1101px) and (max-width:1260px){
+ #sample{width:69px}.selected{gap:8px}#shareX{font-size:13px;padding:0 9px}
+}
+@media(max-width:520px){
+ #shareX{min-height:42px;padding:0 10px;font-size:13px}
+ #sample{width:60px}.selected{gap:9px}
+ .postHead{padding:2px 5px 2px 14px}.postBody{padding:12px 14px 15px}
+ #postText{font-size:14px}.postTools{gap:7px}.postTools>*{font-size:13px}
+}
+@media(max-width:365px){
+ #sample{display:none}.postTools>*{font-size:12px}
+}
+@media(max-height:540px) and (min-width:630px){
+ #postDialog{width:min(94vw,980px)}
+ #postDialog[open]{display:grid;grid-template-columns:1fr 1fr;align-items:center}
+ .postHead{grid-column:1/-1}.postBody{padding:4px 12px 14px}
+ .postNote{font-size:12px;margin-top:7px}
+}

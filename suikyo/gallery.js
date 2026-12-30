@@ -31,7 +31,7 @@ function setLabels(on){
  $('intro').textContent=on?'番号から選ぶ':'気になる一丁を探す'
  $('guide').textContent=on?'番号をタップして選択。小さいときは拡大できます。':'絵の中の銃をタップするか、番号を入力してください。'
  $('all').setAttribute('aria-pressed',String(on));
- $('allText').textContent=on?'番号を隠す':'番号を表示';draw()
+ $('allText').textContent=on?'番号を隠す':'番号を表示';syncLink();draw()
 }
 function bounds(d,z){
  const l=(d.x0/W-view.u)*z+.5,t=(d.y0/H-view.v)*z+.5;
@@ -120,6 +120,7 @@ function zoomTo(d,animate=true){
 function resetSelection(){
  if(active)$('line'+active.n).setAttribute('aria-pressed','false')
  active=null;glow=null;$('selected').hidden=true;$('summary').hidden=false;$('title').textContent='';$('current').textContent=''
+ syncLink()
 }
 function clearAll(){
  clearTimeout(delay);resetSelection();search.value='';num.value='';filterList();notice();setLabels(false);list.scrollTop=0;setView()
@@ -137,6 +138,7 @@ function show(d,source){
  const row=el.getBoundingClientRect(),container=list.getBoundingClientRect()
  if(row.bottom>container.bottom||row.top<container.top)list.scrollTop+=row.top-container.top-list.clientHeight/2+row.height/2
  if(labels)setLabels(false)
+ syncLink()
  zoomTo(d)
  if(source!=='live'&&source!=='query'&&window.innerWidth<=970&&frame.getBoundingClientRect().top<0)document.querySelector('header').scrollIntoView({block:'start',behavior:'instant'})
 }
@@ -286,7 +288,7 @@ $('view').onclick=()=>pure(true);$('exit').onclick=()=>pure(false)
 document.addEventListener('pointermove',wake)
 document.addEventListener('keydown',e=>{
  if(reading){if(e.key==='Escape')pure(false);return}
- if($('sheet').open||e.target?.closest?.('#credits')||e.target===num||e.target===search||e.ctrlKey||e.metaKey||e.altKey)return
+ if($('sheet').open||$('postDialog').open||e.target?.closest?.('#credits')||e.target===num||e.target===search||e.ctrlKey||e.metaKey||e.altKey)return
  if(e.key==='Escape')clearAll()
  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}
  if(e.key==='+'||e.key==='=')zoomBy(1.5)
@@ -330,11 +332,19 @@ function toast(msg){
  t.textContent=msg;t.hidden=false
  clearTimeout(toastID);toastID=setTimeout(()=>t.hidden=true,2800)
 }
+// Each selection has its own static Open Graph & X metadata, even without JS.
+const exhibit=new URL('./',location.href)
 function shareLink(){
- const u=new URL(location.pathname,location.origin)
- if(active)u.searchParams.set('no',pad(active.n))
- else if(labels)u.searchParams.set('view','index')
+ const u=new URL(active?pad(active.n)+'.html':'./',exhibit)
+ if(!active&&labels)u.searchParams.set('view','index')
  return u.href
+}
+function syncLink(){
+ document.title=(active?'No.'+pad(active.n)+' '+active.title+'｜':'')+'水鏡 ― 百三十の銃｜るーちゃんが撃ってみた'
+ const url=shareLink()
+ if(url!==location.href&&/^https?:$/.test(exhibit.protocol)){
+  try{window.history.replaceState(null,'',url)}catch{}
+ }
 }
 $('copy').onclick=async()=>{
  const link=shareLink(),name=active?'No.'+pad(active.n):labels?'番号入りの絵':'展示ページ'
@@ -348,8 +358,71 @@ $('copy').onclick=async()=>{
 }
 $('address').onclick=()=>$('address').select()
 $('closeSheet').onclick=()=>$('sheet').close()
+const post=$('postDialog'),preview=$('cardPreview'),statusLine=$('postStatus')
+const statusText=msg=>{statusLine.textContent=msg}
+$('closePost').onclick=()=>post.close()
+preview.onerror=()=>statusText('画像を読み込めませんでした。通信環境を確認してから、もう一度お試しください。')
+// Prepare a file only for this dialog. Native sharing needs a user gesture.
+let postSession=0
+async function prepareFile(session,src,filename,text,url){
+ const button=$('fileShare')
+ if(!navigator.canShare||!navigator.share||typeof File==='undefined')return
+ try{
+  const res=await fetch(src)
+  if(!res.ok||session!==postSession||!post.open)return
+  const photo=new File([await res.blob()],filename,{type:'image/jpeg'})
+  const payload={files:[photo],text:text+'\n'+url}
+  if(session!==postSession||!post.open||!navigator.canShare(payload))return
+  button.onclick=async()=>{
+   try{await navigator.share(payload)}
+   catch(e){if(e.name!=='AbortError'&&session===postSession)statusText('この端末では共有できませんでした。「画像を保存」をお試しください。')}
+  }
+  button.hidden=false
+  $('copyCard').hidden=true
+ }catch{}
+}
+function previewPng(){
+ const canvas=getCanvas(1200,600)
+ canvas.getContext('2d').drawImage(preview,0,0)
+ return new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(),'image/png'))
+}
+$('shareX').onclick=()=>{
+ if(!active||post.open)return
+ clearTimeout(delay)
+ const session=++postSession,key=pad(active.n),name='No.'+key+'「'+active.title+'」'
+ const text='私が選んだのは、'+name+'！\n#るーちゃんが撃ってみた #水鏡'
+ const url=shareLink(),src=new URL('cards/'+key+'.jpg',exhibit).href
+ const filename='Ruu_Suikyo_No.'+key+'.jpg'
+ const intent=new URL('https://x.com/intent/tweet')
+ intent.searchParams.set('text',text+'\n')
+ intent.searchParams.set('url',url)
+ $('intent').href=intent.href
+ $('postText').textContent=text
+ $('postUrl').textContent=url
+ $('copyPost').setAttribute('aria-label',name+'のリンクをコピー')
+ $('copyPost').onclick=async()=>{
+  try{await navigator.clipboard.writeText(url);if(session===postSession)statusText('この一丁のリンクをコピーしました。')}
+  catch{$('address').value=url;$('sheet').showModal();$('address').focus();$('address').select()}
+ }
+ $('saveCard').href=src;$('saveCard').download=filename
+ $('fileShare').hidden=true;$('fileShare').onclick=null
+ $('copyCard').hidden=!(navigator.clipboard?.write&&typeof ClipboardItem!=='undefined')
+ $('copyCard').disabled=true
+ $('copyCard').onclick=async()=>{
+  try{
+   await navigator.clipboard.write([new ClipboardItem({'image/png':previewPng()})])
+   if(session===postSession)statusText('画像をコピーしました。Xの投稿画面に貼り付けてください。')
+  }catch{if(session===postSession)statusText('画像をコピーできませんでした。「画像を保存」をお試しください。')}
+ }
+ statusText('')
+ preview.alt=name+'の図案と白組のルー'
+ preview.onload=()=>{$('copyCard').disabled=false}
+ preview.src=src
+ post.showModal()
+ prepareFile(session,src,filename,text,url)
+}
 const parameters=new URLSearchParams(location.search)
-const linkedNo=parse(parameters.get('no')||'')
+const linkedNo=parse(location.pathname.match(/\/(\d{3})\.html$/)?.[1]||parameters.get('no')||'')
 if(byID.has(linkedNo))show(byID.get(linkedNo),'url')
 else if(linkedNo===100){num.value='100';jump(false)}
 else if(parameters.get('view')==='index')setLabels(true)
